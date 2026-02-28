@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>綜合計算器</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="#" class="site-title">SciCala Pro</a>
+            <div class="header-right-group">
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="#">首頁</a></li>
+                        <li><a href="#physics-calculator">物理計算</a></li>
+                        <li><a href="#math-calculator">數學計算</a></li>
+                        <li><a href="#chemistry-calculator">化學計算</a></li>
+                    </ul>
+                </nav>
+                <button id="theme-toggle-btn">☀️</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="welcome-area">
+            <h1>歡迎來到 SciCala Pro !</h1>
+            <p class="description-large">您的專業物理、數學與化學計算工具。</p>
+            <p class="description-small">您的專業物理、數學與化學計算工具。</p>
+        </section>
+
+        <section id="home-screen">
+            <!-- Content here will be transformed into cards -->
+            <h2>選擇計算模式</h2>
+            <div class="mode-buttons">
+                <div class="top-cards">
+                    <div id="physics-mode-btn" class="mode-card">
+                        <h3>物理計算</h3>
+                        <p class="card-subtitle">探索力學、電磁學、熱學等物理公式。</p>
+                        <div class="card-button-wrapper">
+                            <button class="enter-calculator-btn physics-btn">進入計算物理</button>
+                        </div>
+                    </div>
+                    <div id="math-mode-btn" class="mode-card">
+                        <h3>數學計算</h3>
+                        <p class="card-subtitle">使用通用計算機進行日常數學運算。</p>
+                        <div class="card-button-wrapper">
+                            <button class="enter-calculator-btn math-btn">進入計算數學</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="chemistry-mode-btn" class="mode-card">
+                    <h3>化學計算</h3>
+                    <p class="card-subtitle">進行分子量、摩爾數等化學相關計算。</p>
+                    <div class="card-button-wrapper">
+                        <button class="enter-calculator-btn chemistry-btn">進入計算化學</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="physics-calculator" style="display: none;">
+            <button class="back-to-home-btn">返回主頁</button>
+            <h2>物理公式計算</h2>
+
+            <div class="physics-sections-container">
+                <div class="formula-config-panel">
+                    <div class="formula-selection">
+                        <h3>選擇一個公式</h3>
+                        <select id="formula-select">
+                            <option value="">--請選擇一個公式--</option>
+                            <!-- Formulas will be populated here by JavaScript -->
+                        </select>
+                    </div>
+
+                    <div id="formula-explanation-container">
+                        <h3>公式解釋</h3>
+                        <div id="formula-explanation">
+                            <!-- Explanation will be displayed here -->
+                        </div>
+                    </div>
+
+                    <div class="formula-inputs" id="formula-inputs-physics">
+                        <h3>公式輸入</h3>
+                        <div id="input-fields">
+                            <!-- Input fields will be dynamically generated here -->
+                        </div>
+                        <div class="calculator-actions">
+                            <button id="calculate-button" disabled>計算</button>
+                            <button id="clear-button" disabled>清除</button>
+                        </div>
+                    </div>
+
+                    <div class="formula-result" id="formula-result-physics">
+                        <h3>結果</h3>
+                        <p id="result-display"></p>
+                        <p id="error-display" class="error"></p>
+                    </div>
+                </div>
+
+                <div class="history-panel">
+                    <h3>計算歷史</h3>
+                    <div id="physics-history" class="calculation-history">
+                        <!-- Physics calculation history will be displayed here -->
+                    </div>
+                    <button id="clear-physics-history" class="clear-history-btn" style="display:none;">清除歷史</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="math-calculator" style="display: none;">
+            <button class="back-to-home-btn">返回主頁</button>
+            <h2>數學計算器</h2>
+            <div class="math-calculator-container">
+                <div id="calculator-body">
+                    <div class="output">
+                        <div data-previous-operand class="previous-operand"></div>
+                        <div data-current-operand class="current-operand">0</div>
+                    </div>
+                    <button data-clear class="span-two">AC</button>
+                    <button data-delete>DEL</button>
+                    <button data-operation>÷</button>
+                    <button data-number>7</button>
+                    <button data-number>8</button>
+                    <button data-number>9</button>
+                    <button data-operation>x</button>
+                    <button data-number>4</button>
+                    <button data-number>5</button>
+                    <button data-number>6</button>
+                    <button data-operation>-</button>
+                    <button data-number>1</button>
+                    <button data-number>2</button>
+                    <button data-number>3</button>
+                    <button data-operation>+</button>
+                    <button data-number class="span-two">0</button>
+                    <button data-number>.</button>
+                    <button data-equals>=</button>
+                    <button data-square>x²</button>
+                    <button data-sqrt>√</button>
+                    <button data-negate>+/-</button>
+                </div>
+                <div class="history-panel">
+                    <h3>計算歷史</h3>
+                    <div id="math-history" class="calculation-history">
+                        <!-- Math calculation history will be displayed here -->
+                    </div>
+                    <button id="clear-math-history" class="clear-history-btn" style="display:none;">清除歷史</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="chemistry-calculator" style="display: none;">
+            <button class="back-to-home-btn">返回主頁</button>
+            <h2>化學計算器</h2>
+
+            <div class="chemistry-sections-container">
+                <div class="formula-config-panel">
+                    <div class="formula-selection">
+                        <h3>選擇一個化學公式</h3>
+                        <select id="chemistry-formula-select">
+                            <option value="">--請選擇一個化學公式--</option>
+                            <!-- Chemistry Formulas will be populated here by JavaScript -->
+                        </select>
+                    </div>
+
+                    <div id="chemistry-formula-explanation-container">
+                        <h3>公式解釋</h3>
+                        <div id="chemistry-formula-explanation">
+                            <!-- Explanation will be displayed here -->
+                        </div>
+                    </div>
+
+                    <div class="formula-inputs" id="formula-inputs-chemistry">
+                        <h3>輸入數據</h3>
+                        <div id="chemistry-input-fields">
+                            <!-- Input fields will be dynamically generated here -->
+                        </div>
+                        <div class="calculator-actions">
+                            <button id="chemistry-calculate-button" disabled>計算</button>
+                            <button id="chemistry-clear-button" disabled>清除</button>
+                        </div>
+                    </div>
+
+                    <div class="formula-result" id="formula-result-chemistry">
+                        <h3>結果</h3>
+                        <p id="chemistry-result-display"></p>
+                        <p id="chemistry-error-display" class="error"></p>
+                    </div>
+                </div>
+
+                <div class="history-panel">
+                    <h3>計算歷史</h3>
+                    <div id="chemistry-history" class="calculation-history">
+                        <!-- Chemistry calculation history will be displayed here -->
+                    </div>
+                    <button id="clear-chemistry-history" class="clear-history-btn" style="display:none;">清除歷史</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 S1B邱璟澤_Gemini-CLI_大作業一</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
